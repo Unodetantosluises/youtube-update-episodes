@@ -2,7 +2,7 @@ name: Actualizar Playlist YouTube Music
 
 on:
   schedule:
-    - cron: '0 11,23 * * 1-5' # Lunes a viernes (5:00 AM y 5:00 PM hora CDMX)
+    - cron: '0 13,23 * * 1-5' # Lunes a viernes (5:00 AM y 5:00 PM hora CDMX)
   workflow_dispatch:
 
 jobs:
