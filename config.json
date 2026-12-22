@@ -1,0 +1,28 @@
+{
+  "playlist": {
+    "id": "PLawKnK8GdLMA",
+    "name": "Ruta Diaria"
+  },
+  "podcasts": [
+    {
+      "name": "Primera Plana Noticias",
+      "id": "PLFtoYPz9o_8HlLy8LxsOO-xDM8YPFALRs",
+      "ignore": false
+    },
+    {
+      "name": "La Estrategia del Dia Mexico",
+      "id": "PLbmwj7CoreTluybdH078-koGErzFeOJS_",
+      "ignore": false
+    },
+    {
+      "name": "Expansion Daily",
+      "id": "PLqWNtEKKZzOUWz0Y2zQ2rVwkGNAJGLrvu",
+      "ignore": false
+    },
+    {
+      "name": "Política y Otros Datos",
+      "id": "PLqWNtEKKZzOWGg_-uuJrVKHTLDjGFj5aG",
+      "ignore": false
+    }
+  ]
+}

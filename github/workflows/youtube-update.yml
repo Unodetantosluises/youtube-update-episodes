@@ -1,0 +1,51 @@
+name: Actualizar Playlist YouTube Music
+
+on:
+  schedule:
+    - cron: '0 11,23 * * 1-5' # Lunes a viernes (5:00 AM y 5:00 PM hora CDMX)
+  workflow_dispatch:
+
+jobs:
+  run-update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout del código
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: 'true'
+          fetch-depth: '0'
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Inyectar credenciales de YouTube Music
+        env:
+          YTMUSIC_BROWSER_JSON: ${{ secrets.YTMUSIC_BROWSER_JSON }}
+        run: printf '%s' "$YTMUSIC_BROWSER_JSON" > browser.json
+
+      - name: Correr script
+        env:
+          TZ: America/Mexico_City
+        run: python main.py
+
+      - name: Commit y Push de cambios (stats y config)
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+
+          git add stats/*.md config.json 2>/dev/null || true
+
+          if ! git diff --staged --quiet; then
+            git commit -m "Actualización automática (stats/config) [skip ci]"
+            git push
+          else
+            echo "No hay cambios nuevos para commitear hoy."
+          fi
