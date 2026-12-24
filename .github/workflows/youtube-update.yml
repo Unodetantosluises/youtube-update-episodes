@@ -29,12 +29,17 @@ jobs:
       - name: Inyectar credenciales de YouTube Music
         env:
           YTMUSIC_BROWSER_JSON: ${{ secrets.YTMUSIC_BROWSER_JSON }}
-        run: printf '%s' "$YTMUSIC_BROWSER_JSON" > browser.json
+        run: |
+          if [ -z "$YTMUSIC_BROWSER_JSON" ]; then
+            echo "❌ El secreto YTMUSIC_BROWSER_JSON está vacío." >&2
+            exit 1
+          fi
+          printf '%s' "$YTMUSIC_BROWSER_JSON" > browser.json
 
       - name: Correr script
         env:
           TZ: America/Mexico_City
-        run: python main.py
+        run: python -u main.py
 
       - name: Commit y Push de cambios (stats y config)
         run: |

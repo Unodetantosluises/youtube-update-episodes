@@ -34,8 +34,10 @@ def get_client():
 
     try:
         yt = YTMusic(BROWSER_FILE)
-        # Llamada barata que requiere sesión iniciada
-        yt.get_library_playlists(limit=1)
+        # get_account_info() falla de inmediato si logged_in == 0
+        account = yt.get_account_info()
+        if not account or not account.get("accountName"):
+            raise RuntimeError("YouTube Music devolvió una sesión anónima (logged_in=0).")
     except Exception as e:
         print(f"Detalle del error: {e!r}{AUTH_HELP}", file=sys.stderr)
         sys.exit(1)
@@ -211,6 +213,7 @@ def update_playlist(yt, playlist_id, new_video_ids):
             save_playlist_id(nuevo_id)
         except Exception as create_err:
             print(f"❌ Error al crear la playlist: {create_err!r}", file=sys.stderr)
+            sys.exit(1)
 
 
 def save_weekly_stats_if_friday(yt):
